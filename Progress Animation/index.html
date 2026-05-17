@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+    <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-gray-700">
+        <h2 class="text-2xl font-bold mb-6 text-center">🚀 My Skills</h2>
+
+        <!-- skill item -->
+        <div class="mb-5">
+            <div class="flex justify-between mb-1">
+                <span class="font-medium">HTML & CSS</span>
+                <span class="text-sm text-gray-400">90%</span>
+            </div>
+            <div class="w-full bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                <div class="skill-bar bg-blue-500 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-width="90%"></div>
+            </div>
+        </div>
+        <!-- skill item -->
+        <div class="mb-5">
+            <div class="flex justify-between mb-1">
+                <span class="font-medium">Javascript</span>
+                <span class="text-sm text-gray-400">85%</span>
+            </div>
+            <div class="w-full bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                <div class="skill-bar bg-yellow-500 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-width="85%"></div>
+            </div>
+        </div>
+        <!-- skill item -->
+        <div class="mb-5">
+            <div class="flex justify-between mb-1">
+                <span class="font-medium">Tailwind CSS</span>
+                <span class="text-sm text-gray-400">95%</span>
+            </div>
+            <div class="w-full bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                <div class="skill-bar bg-cyan-500 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-width="95%"></div>
+            </div>
+        </div>
+        <!-- skill item -->
+        <div class="mb-0">
+            <div class="flex justify-between mb-1">
+                <span class="font-medium">React</span>
+                <span class="text-sm text-gray-400">70%</span>
+            </div>
+            <div class="w-full bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                <div class="skill-bar bg-purple-500 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 0%;" data-width="70%"></div>
+            </div>
+        </div>
+
+        <button onclick="animateSkills()" class="mt-8 w-full py-3 bg-indigo-600 hover:bg-indigo-700 rounded-lg font-bold transition active:scale-95">
+            Replay Animation
+        </button>
+    </div>
+
+    <script>
+        function animateSkills(){
+            const bars = document.querySelectorAll('.skill-bar');
+
+            bars.forEach(bar => {
+                bar.style.width = '0%';
+
+                setTimeout(() => {
+                    const targetWidth = bar.getAttribute('data-width');
+                    bar.style.width = targetWidth;
+                }, 200)
+            })
+        }
+
+        window.addEventListener('load', animateSkills);
+    </script>
+</body>
+</html>
+

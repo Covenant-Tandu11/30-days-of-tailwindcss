@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masonry Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-4 md:p-8">
+
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold mb-8 text-center">📸 Photo Gallery</h1>
+    
+    <!-- Masonry Container -->
+    <div id="gallery" class="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+      <!-- Images injected here -->
+    </div>
+
+    <div class="text-center mt-8">
+      <button 
+        onclick="loadMoreImages()" 
+        class="px-8 py-3 bg-pink-600 hover:bg-pink-700 rounded-full font-bold shadow-lg transition transform hover:scale-105"
+      >
+        Load More Photos ✨
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+    let imageCounter = 1; // Used to generate unique URLs
+
+    function createImageCard() {
+      const div = document.createElement('div');
+      // 'break-inside-avoid' keeps the card intact across columns
+      div.className = "break-inside-avoid relative group overflow-hidden rounded-xl shadow-md mb-4";
+      
+      // Generate a unique URL using Picsum
+      // We add &random=${imageCounter} to ensure every image is different
+      const imageUrl = `https://picsum.photos/400/${Math.floor(Math.random() * 200 + 300)}?random=${imageCounter}`;
+      imageCounter++;
+
+      div.innerHTML = `
+        <img 
+          src="${imageUrl}" 
+          alt="Gallery Image" 
+          class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110"
+          loading="lazy"
+        >
+        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          <span class="text-white font-bold text-sm">View Photo</span>
+        </div>
+      `;
+      return div;
+    }
+
+    function loadMoreImages() {
+      // Load 8 images at a time
+      for (let i = 0; i < 8; i++) {
+        gallery.appendChild(createImageCard());
+      }
+    }
+
+    // Initial Load
+    loadMoreImages();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme:{
+                extend:{
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-200 font-inter">
+    <div class="pt-20">
+        <div class="text-center">
+            <h1 class="font-poppins border-2 border-emerald-700 bg-emerald-100 inline-block px-3  rounded-full text-emerald-800 m-4">Courses</h1>
+            <h1 class="font-poppins font-semibold text-4xl mb-8">Highly Rated Learning <br> Programs Today</h1>
+        </div>
+        <div class="grid grid-cols-3 gap-8 mx-auto max-w-6xl">
+            <div class="w-80 bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover rounded-lg" src="images/uiux.jpg" alt="">
+                    <span class="absolute top-4 left-4 bg-emerald-700 text-gray-100 px-2 text-base rounded-md flex items-center">
+                        Design
+                    </span>
+                    <span class="absolute top-4 right-4 text-emerald-700 bg-white w-8 h-8 flex items-center justify-center rounded-full text-base shadow">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center gap-2">
+                            <img class="w-8 h-8 rounded-full" src="images/instructor.jpg" alt="">
+                            <span>Roboth Smith</span>
+                        </div>
+                        <div class="font-bold text-gray-800">
+                            <span class="line-through text-gray-400">$20.00</span>
+                            $9.00
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Design Thinking Researching For Better Researching For Better Ux</h3>
+
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="text-gray-500 ml-2">(4.7/5 Customer Rating)</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 text-sm mb-4">
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-file-lines"></i>20 Lessons</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-user"></i>50 Students</span>
+                    </div>
+                    <button class="bg-gray-500 text-white w-full py-3 rounded-lg hover:bg-gray-600">Preview This Course <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+               <div class="w-80 bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover rounded-lg" src="images/noname.jpg" alt="">
+                    <span class="absolute top-4 right-4 text-emerald-700 bg-white w-8 h-8 flex items-center justify-center rounded-full text-base shadow">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center gap-2">
+                            <img class="w-8 h-8 rounded-full" src="images/instructor.jpg" alt="">
+                            <span>Roboth Smith</span>
+                        </div>
+                        <div class="font-bold text-gray-800">
+                            <span class="line-through text-gray-400">$20.00</span>
+                            $9.00
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Design Thinking Researching For Better Researching For Better Ux</h3>
+
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="text-gray-500 ml-2">(4.7/5 Customer Rating)</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 text-sm mb-4">
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-file-lines"></i>20 Lessons</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-user"></i>50 Students</span>
+                    </div>
+                    <button class="bg-emerald-500 text-white w-full py-3 rounded-lg hover:bg-emerald-600">Preview This Course <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+               <div class="w-80 bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover rounded-lg" src="images/business.jpg" alt="">
+                    <span class="absolute top-4 left-4 bg-emerald-700 text-gray-100 px-2 text-base rounded-md flex items-center">
+                        Business
+                    </span>
+                    <span class="absolute top-4 right-4 text-emerald-700 bg-white w-8 h-8 flex items-center justify-center rounded-full text-base shadow">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center gap-2">
+                            <img class="w-8 h-8 rounded-full" src="images/instructor.jpg" alt="">
+                            <span>Roboth Smith</span>
+                        </div>
+                        <div class="font-bold text-gray-800">
+                            <span class="line-through text-gray-400">$20.00</span>
+                            $9.00
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Design Thinking Researching For Better Researching For Better Ux</h3>
+
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="text-gray-500 ml-2">(4.7/5 Customer Rating)</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 text-sm mb-4">
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-file-lines"></i>20 Lessons</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-user"></i>50 Students</span>
+                    </div>
+                    <button class="bg-gray-500 text-white w-full py-3 rounded-lg hover:bg-gray-600">Preview This Course <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+               <div class="w-80 bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover rounded-lg" src="images/technology.jpg" alt="">
+                    <span class="absolute top-4 left-4 bg-emerald-700 text-gray-100 px-2 text-base rounded-md flex items-center">
+                        Technology
+                    </span>
+                    <span class="absolute top-4 right-4 text-emerald-700 bg-white w-8 h-8 flex items-center justify-center rounded-full text-base shadow">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center gap-2">
+                            <img class="w-8 h-8 rounded-full" src="images/instructor.jpg" alt="">
+                            <span>Roboth Smith</span>
+                        </div>
+                        <div class="font-bold text-gray-800">
+                            <span class="line-through text-gray-400">$20.00</span>
+                            $9.00
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Design Thinking Researching For Better Researching For Better Ux</h3>
+
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="text-gray-500 ml-2">(4.7/5 Customer Rating)</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 text-sm mb-4">
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-file-lines"></i>20 Lessons</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-user"></i>50 Students</span>
+                    </div>
+                    <button class="bg-gray-500 text-white w-full py-3 rounded-lg hover:bg-gray-600">Preview This Course <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+               <div class="w-80 bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover rounded-lg" src="images/coding.jpg" alt="">
+                    <span class="absolute top-4 left-4 bg-emerald-700 text-gray-100 px-2 text-base rounded-md flex items-center">
+                        Coding
+                    </span>
+                    <span class="absolute top-4 right-4 text-emerald-700 bg-white w-8 h-8 flex items-center justify-center rounded-full text-base shadow">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center gap-2">
+                            <img class="w-8 h-8 rounded-full" src="images/instructor.jpg" alt="">
+                            <span>Roboth Smith</span>
+                        </div>
+                        <div class="font-bold text-gray-800">
+                            <span class="line-through text-gray-400">$20.00</span>
+                            $9.00
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Design Thinking Researching For Better Researching For Better Ux</h3>
+
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="text-gray-500 ml-2">(4.7/5 Customer Rating)</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 text-sm mb-4">
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-file-lines"></i>20 Lessons</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-user"></i>50 Students</span>
+                    </div>
+                    <button class="bg-gray-500 text-white w-full py-3 rounded-lg hover:bg-gray-600">Preview This Course <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+               <div class="w-80 bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover rounded-lg" src="images/design.jpg" alt="">
+                    <span class="absolute top-4 left-4 bg-emerald-700 text-gray-100 px-2 text-base rounded-md flex items-center">
+                        Design
+                    </span>
+                    <span class="absolute top-4 right-4 text-emerald-700 bg-white w-8 h-8 flex items-center justify-center rounded-full text-base shadow">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center gap-2">
+                            <img class="w-8 h-8 rounded-full" src="images/instructor.jpg" alt="">
+                            <span>Roboth Smith</span>
+                        </div>
+                        <div class="font-bold text-gray-800">
+                            <span class="line-through text-gray-400">$20.00</span>
+                            $9.00
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Design Thinking Researching For Better Researching For Better Ux</h3>
+
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="text-gray-500 ml-2">(4.7/5 Customer Rating)</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 text-sm mb-4">
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-file-lines"></i>20 Lessons</span>
+                        <span class="flex items-center gap-1"><i class="fa-regular fa-user"></i>50 Students</span>
+                    </div>
+                    <button class="bg-gray-500 text-white w-full py-3 rounded-lg hover:bg-gray-600">Preview This Course <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

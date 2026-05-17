@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Dynamic </title>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-gray-700">
+        <h2 class="text-xl font-bold mb-6">📏 Size Controller</h2>
+
+        <div class="flex justify-center items-center h-48 bg-gray-900/50 rounded-xl mb-8 overflow-hidden">
+            <div id="dynamicCircle" class="bg-blue-500 rounded-full transition-all duration-100 ease-out shadow-lg shadow-blue-500/50" style="width: 100px; height: 100px;">
+                <div class="w-full h-full flex items-center justify-center font-bold text-white" id="sizeValue">100px</div>
+            </div>
+        </div>
+        <div class="space-y-2">
+            <div class="flex justify-between items-center text-sm text-gray-400">
+                <span>Small</span>
+                <span>Large</span>
+            </div>
+
+            <input type="range" id="sizeSlider" min="50" max="300" value="100" class="w-full h-2 bg-gray-700 appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition-all">
+            <p class="text-xs text-gray-500 mt-2 text-center">Drag slider to resize the circle</p>
+        </div>
+    </div>
+
+    <script>
+        const dynamicCircle = document.getElementById('dynamicCircle');
+        const sizeValue = document.getElementById('sizeValue');
+        const sizeSlider = document.getElementById('sizeSlider');
+
+        sizeSlider.addEventListener('input', (e) => {
+            newSize = e.target.value + 'px';
+
+            dynamicCircle.style.width = newSize;
+            dynamicCircle.style.height = newSize;
+
+            sizeValue.textContent = newSize;
+        })
+
+    </script>
+</body>
+</html>

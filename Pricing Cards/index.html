@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+     <script>
+        tailwind.config = {
+            theme: {
+                extend:{
+                    fontFamily: {
+                        oswald: ['"Oswald"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-oswald">
+    <div class="flex gap-4 justify-center items-center pt-20">
+        <div class="group p-6 rounded-2xl shadow-xl hover:bg-gradient-to-b hover:from-indigo-500 hover:to-indigo-700 transition-all duration-500  duration-300 ease-in-out hover:-translate-y-2 hover:shadow-indigo-500/70  cursor-pointer">
+            <h1 class="font-bold text-4xl text-indigo-900 mb-5 group-hover:text-gray-100">$80<span class="text-sm font-medium text-gray-400 group-hover:text-gray-300">/month</span></h1>
+            <h1 class="text-2xl font-bold text-indigo-900 mb-3 group-hover:text-gray-100">Base</h1>
+            <p class="font-medium text-gray-500 mb-3 group-hover:text-gray-300">For most businesses that want to optimize <br> web queries</p>
+            <ul class="space-y-3 font-medium text-gray-500 mb-3 group-hover:text-gray-300">
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>All limited links</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300"">✔</span>Own analytics platform</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300"">✔</span>Chat support</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300"">✔</span>Optimize hashtags</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300"">✔</span>Unlimited users</li>
+            </ul>
+            <div class="flex items-center justify-center">
+                <button class="bg-indigo-100 text-indigo-600 font-bold px-16 py-2 rounded-full group-hover:bg-gray-100">Downgrade</button>
+            </div>
+        </div>
+        <div class="relative group p-6 rounded-2xl shadow-xl hover:bg-gradient-to-b hover:from-indigo-500 hover:to-indigo-700 transition-all duration-500  duration-300 ease-in-out hover:-translate-y-2 hover:shadow-indigo-500/70  cursor-pointer">
+            <div class="absolute right-6 bg-indigo-100 rounded-full px-4  group-hover:bg-indigo-300">
+                <h3 class="text-indigo-600 font-bold group-hover:text-gray-100">Most Popular</h3>
+            </div>
+            <h1 class="font-bold text-4xl text-indigo-900 mb-5 group-hover:text-gray-100">$120<span class="text-sm font-medium text-gray-400 group-hover:text-gray-300">/month</span></h1>
+            <h1 class="text-2xl font-bold text-indigo-900 mb-3 group-hover:text-gray-100">Pro</h1>
+            <p class="font-medium text-gray-500 mb-3 group-hover:text-gray-300">For most businesses that want to optimize <br> web queries</p>
+            <ul class="space-y-3 font-medium text-gray-500 mb-3 group-hover:text-gray-300">
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>All limited links</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Own analytics platform</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Chat support</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Optimize hashtags</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Unlimited users</li>
+            </ul>
+            <div class="flex items-center justify-center">
+                <button class="bg-indigo-100 text-indigo-600 font-bold px-16 py-2 rounded-full group-hover:bg-gray-100">Upgrade</button>
+            </div>
+        </div> 
+        <div class="group p-6 rounded-2xl shadow-xl hover:bg-gradient-to-b hover:from-indigo-500 hover:to-indigo-700 transition-all duration-500  duration-300 ease-in-out hover:-translate-y-2 hover:shadow-indigo-500/70  cursor-pointer">
+            <h1 class="font-bold text-4xl text-indigo-900 mb-5 group-hover:text-gray-100">$260<span class="text-sm font-medium text-gray-400 group-hover:text-gray-300">/month</span></h1>
+
+            <h1 class="text-2xl font-bold text-indigo-900 mb-3 group-hover:text-gray-100">Enterprise</h1>
+            <p class="font-medium text-gray-500 mb-3 group-hover:text-gray-300">For most businesses that want to optimize <br> web queries</p>
+            <ul class="space-y-3 font-medium text-gray-500 mb-3 group-hover:text-gray-300">
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>All limited links</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Own analytics platform</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Chat support</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Optimize hashtags</li>
+                <li class="flex items-center gap-3"><span class="flex items-center justify-center w-5 h-5 bg-indigo-100 text-indigo-600 rounded-full text-xs font-bold group-hover:text-gray-100 group-hover:bg-indigo-300">✔</span>Unlimited users</li>
+            </ul>
+            <div class="flex items-center justify-center">
+                <button class="bg-indigo-100 text-indigo-600 font-bold px-16 py-2 rounded-full group-hover:bg-gray-100">Upgrade</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

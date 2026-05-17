@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-indigo-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full rounded-2xl shadow-xl p-8 text-center">
+        <div class="text-6xl text-indigo-200 mb-4 font-serif">"</div>
+        <p id="quoteText" class="text-2xl font-bold text-gray-800 mb-4 leading-relaxed">
+            Loading...
+        </p>
+        <p id="quoteAuthor" class="text-gray-500 italic mb-8">- Author</p>
+        <button onclick="newQuote()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-md transition transform active:scale-95">New Quote✨</button>
+    </div>
+
+    <script>
+        const quotes = [
+            {text: "The only way to good work is to love what you do.", author:"Steve Jobs"},
+            {text: "Life is what happens when you're busy making other plans.", author:"John Lennon"},
+            {text: "Get busy living or get busy dying.", author:"Stephen King"},
+            {text: "You have within you, everything you need to deal with whatever the world can throw at you.", author:"Brian Tracy"},
+            {text: "Believe you can and you're halfway there.", author:"Theodore Roosevelt"}
+        ];
+
+        function newQuote(){
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            const quote = quotes[randomIndex];
+
+            document.getElementById('quoteText').innerText = quote.text;
+            document.getElementById('quoteAuthor').innerText = `-${quote.author}`;
+        };
+
+        newQuote();
+    </script>
+</body>
+</html>

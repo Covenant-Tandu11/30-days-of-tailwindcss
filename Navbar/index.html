@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend:{
+                    fontFamily: {
+                        roboto: ['"Roboto Condensed"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-shadow-emerald{
+            text-shadow: 0 0 6px #34d399, 0 0 12px #34d399;
+        }
+    </style>
+</head>
+<body class="font-roboto bg-gray-300">
+    <header>
+        <nav  class="flex justify-between mx-16 my-8 bg-zinc-900 p-8 rounded-2xl align-center font-medium  text-white shadow-2xl">
+            <a href="" class="text-3xl text-shadow-emerald">LENSLOOP.</a>
+            <ul id="mobile-menu" class="hidden md:flex gap-8 cursor-pointer text-xl">
+                <li class=" hover:text-emerald-400 transition delay-150 duration-300 ease-in-out hover:translate-x-1 text-shadow-emerald">Home</li>
+                <li class=" hover:text-emerald-400 transition delay-150 duration-300 ease-in-out hover:translate-x-1 text-shadow-emerald">About</li>
+                <li class=" hover:text-emerald-400 transition delay-150 duration-300 ease-in-out hover:translate-x-1 text-shadow-emerald">Portfolio</li>
+                <li class=" hover:text-emerald-400 transition delay-150 duration-300 ease-in-out hover:translate-x-1 text-shadow-emerald">Blog</li>
+                <li class=" hover:text-emerald-400 transition delay-150 duration-300 ease-in-out hover:translate-x-1 text-shadow-emerald">Contact</li>
+            </ul>
+            <div class="md:hidden text-2xl cursor-pointer text-shadow-emerald" id="menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+    <script src="script.js" defer></script>
+</body>
+</html>

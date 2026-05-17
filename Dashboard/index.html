@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme:{
+                extend:{
+                    fontFamily: {
+                        plusjakartasans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-plusjakartasans bg-[#d9eceb] min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-7xl bg-white rounded-3xl shadow-xl flex overflow-hidden">
+        <aside class="w-64 bg-white border-r border-gray-100 p-6">
+            <h2 class="text-2xl font-bold mb-10"><b>Coach</b>Pro</h2>
+            <nav  class="space-y-5">
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-table-columns"></i> <span>Dashboard</span></li>
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-users"></i><span>Squad</span></li>
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-comment-dots"></i><span>Messenger</span></li>
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-chart-line"></i><span>Statistic</span></li>
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-calendar"></i><span>Calendar</span></li>
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-wallet"></i>Finance</li>
+                </ul>
+                <hr>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-right-left"></i><span>Transfers</span></li>
+                    <li class="flex items-center gap-3 text-gray-600 px-4 py-3"><i class="fa-solid fa-graduation-cap"></i><span>Youth academy</span></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="flex-1 p-8 bg-[#f8fbfb]">
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <p class="text-sm text-cyan-600">Welcome back, Covenant👋</p>
+                    <h1 class="text-5xl font-bold">Dashboard</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-xl"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <span class="text-xl"><i class="fa-solid fa-bell"></i></span>
+                    <div  class="flex items-center gap-4">
+                        <img src="img/avatar.jpg" alt="Profile" class="w-10 h-10 rounded-full">
+                        <span>Covenant Tandu</span>
+                    </div>
+                </div>
+            </header>
+            <!-- Grid Layout -->
+        <div class="grid grid-cols-3 gap-6">
+
+            <!-- Next Game -->
+            <div class="col-span-2 bg-white rounded-2xl p-6 shadow-sm">
+            <div class="flex justify-between mb-6">
+                <h3 class="font-semibold">Next game</h3>
+                <p class="text-cyan-600 text-sm">View calendar</p>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <div class="text-center">
+                <p class="font-bold text-xl">Juventus</p>
+                </div>
+
+                <div class="text-pink-500 font-bold">VS</div>
+
+                <div class="text-center">
+                <p class="font-bold text-xl">Sassuolo</p>
+                </div>
+            </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-4">Game Statistic</h3>
+
+            <div class="space-y-3">
+                <div class="w-full h-2 bg-gray-200 rounded-full">
+                <div class="w-4/5 h-full bg-cyan-500 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-4 text-center text-sm">
+                <div>
+                    <p class="font-bold">8</p>
+                    <p>PL</p>
+                </div>
+                <div>
+                    <p class="font-bold">6</p>
+                    <p>Wins</p>
+                </div>
+                <div>
+                    <p class="font-bold">1</p>
+                    <p>Draws</p>
+                </div>
+                <div>
+                    <p class="font-bold">1</p>
+                    <p>Lost</p>
+                </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Standings -->
+            <div class="col-span-2 bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold mb-6">Standings</h3>
+
+            <table class="w-full text-left">
+                <thead>
+                <tr class="text-gray-400 text-sm">
+                    <th>#</th>
+                    <th>Team</th>
+                    <th>PTS</th>
+                </tr>
+                </thead>
+
+                <tbody class="space-y-3">
+                <tr class="border-t">
+                    <td class="py-3">1</td>
+                    <td>Juventus</td>
+                    <td>19</td>
+                </tr>
+                <tr class="border-t">
+                    <td class="py-3">2</td>
+                    <td>Atalanta</td>
+                    <td>16</td>
+                </tr>
+                <tr class="border-t">
+                    <td class="py-3">3</td>
+                    <td>Inter</td>
+                    <td>15</td>
+                </tr>
+                <tr class="border-t">
+                    <td class="py-3">4</td>
+                    <td>Napoli</td>
+                    <td>13</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+
+            <!-- Right Cards -->
+            <div class="space-y-4">
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <p class="text-gray-400">Possession</p>
+                <h3 class="text-3xl font-bold">65%</h3>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <p class="text-gray-400">Price</p>
+                <h3 class="text-3xl font-bold">$690.2m</h3>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <p class="text-gray-400">Budget</p>
+                <h3 class="text-3xl font-bold">$240.6m</h3>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <p class="text-gray-400">Score</p>
+                <h3 class="text-3xl font-bold">7.2</h3>
+            </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

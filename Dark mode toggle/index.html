@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tailwind-installation</title>
+  </head>
+  <body id="background" class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen">
+    <button id="toggleBtn" class="bg-gray-900 text-white px-2 py-3 rounded-xl shadow-xl hover:bg-gray-800 transition dark:bg-gray-100 dark:text-gray-900">
+      Toggle dark
+    </button>
+
+    <script>
+      const toggleBtn = document.getElementById('toggleBtn');
+     
+
+      toggleBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        toggleBtn.textContent = 'Toggle light';
+      })
+
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

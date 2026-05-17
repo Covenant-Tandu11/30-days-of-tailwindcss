@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Accordion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-lg overflow-hidden">
+        <div class="p-6 border-b border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-800">❓Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-item">
+            <button class="w-full flex justify-between items-center p-4 text-left hover:bg-gray-50 transition focus:outline-none">
+                <span class="font-medium text-gray-700">What is tailwind CSS?</span>
+                <span class="text-gray-400 transform transition-transform duration-200"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="hidden px-4 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-2">
+                Tailwind CSS is a utility-first CSS frame work packed with classes that can be composed to build any design, directly into your markup.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="w-full flex justify-between items-center p-4 text-left hover:bg-gray-50 transition focus:outline-none">
+                <span class="font-medium text-gray-700">Is it hard to learn?</span>
+                <span class="text-gray-400 transform transition-transform duration-200"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="hidden px-4 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-2">
+                Not at all! If you know basic HTML and CSS, you can learn the fundamentals of Tailwind in just a few hours.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="w-full flex justify-between items-center p-4 text-left hover:bg-gray-50 transition focus:outline-none">
+                <span class="font-medium text-gray-700">Is it free?</span>
+                <span class="text-gray-400 transform transition-transform duration-200"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="hidden px-4 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-2">
+                Yes! The core framework is open-source and free to use for personal and commercial projects.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = document.querySelectorAll('.faq-item button');
+
+        questions.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answer = btn.nextElementSibling;
+                const arrow = btn.querySelector('span:last-child');
+                answer.classList.toggle('hidden');
+                arrow.classList.toggle('rotate-180');
+            })
+        })
+    </script>
+</body>
+</html>
