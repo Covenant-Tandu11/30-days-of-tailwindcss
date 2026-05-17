@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white rounded-2xl w-80 shadow-lg overflow-hidden">
+        <img src="img/download.jpg" alt="Product" class="h-52 w-full object-cover">
+        <div class="p-5">
+            <h2 class="text-xl font-bold">Meliba Dress</h2>
+            <p class="text-gray-500 text-sm mt-1">The meliba dress with extra 5 inches of length for slightly more elongated, elegant silhouette.</p>
+            <div class="flex items-center justify-between mt-4">
+                <span>$79</span>
+                <span id="cartCount" class="hidden bg-green-100 text-green-700 text-sm px-3 py-1">1 in cart</span>
+            </div>
+            <button id="addBtn" class="w-full mt-5 bg-black text-white py-3 rounded-xl hover:bg-green-700 transition hover:text-white">Add To Cart</button>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('addBtn');
+        const badge = document.getElementById('cartCount');
+
+        let count = 0;
+        btn.addEventListener('click', ()=>{
+            count++;
+
+            badge.classList.remove('hidden')
+            badge.textContent = count + " in cart"
+
+            btn.textContent = "Added ✔️"
+            btn.classList.remove('bg-black');
+            btn.classList.add('bg-green-600');
+
+            btn.animate(
+                [
+                    {transform: "scale(1)"},
+                    {transform: "scale(1.1)"},
+                    {transform: "scale(1)"}
+                ],
+                {duration: 300}
+            );
+        });
+    </script>
+</body>
+</html>
+

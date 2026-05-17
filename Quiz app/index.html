@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-indigo-50 min-h-screen flex items-center justify-center">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden">
+        <div class="bg-indigo-600 p-6 text-white flex justify-between items-center">
+            <h2 class="text-xl font-bold">🧠 Js Quiz</h2>
+            <span id="scoreBoard" class="bg-indigo-800 px-3 py-1 rounded-full text-sm">Score: 0</span>
+        </div>
+        <div id="quizContainer" class="p-8">
+            <h3 id="questionText" class="text-2xl font-semibold text-gray-800 mb-6">Loading...</h3>
+            <div id="optionsContainer" class="space-y-3">
+                <!-- Injected by js -->
+            </div>
+        </div>
+
+        <div id="resultContainer" class="hidden p-8 text-center">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Quiz Completed!</h3>
+            <p class="text-gray-600 mb-6">You scored <span id="finalScore" class="font-bold text-indigo-600 text-xl">0</span> out of <span id="totalQuestions">0</span></p>
+            <button onclick="restartQuiz()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold transition active:scale-95">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What does HTML stand for?",
+                options: ["Hyper Text Preprocessor", "Hyper Text Markup Language", "Hyper Text Multiple Language", "Hyper Tool Multi Language"],
+                answers: 1
+            },
+            {
+                question: "Which language runs in a web browser?",
+                options: ["Java", "C", "Python", "JavaScript"],
+                answers: 3
+            },
+            {
+                question: "What does CSS stand for?",
+                options: ["Central Style Sheets", "Cascading Style Sheets", "Cascading Simple Sheets", "Cars SUVs Sailboats"],
+                answers: 1
+            },
+            {
+                question: "What year was Javascript launched?",
+                options: ["1996", "1995", "1994", "None of the above"],
+                answers: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const scoreBoard = document.getElementById('scoreBoard');
+        const quizContainer = document.getElementById('quizContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const finalScore = document.getElementById('finalScore');
+        const totalQuestions = document.getElementById('totalQuestions');
+
+        function loadQuestion(){
+            const currentData = questions[currentQuestionIndex]; //currentQuestionIndex represents the position in an array
+            questionText.textContent = `${currentQuestionIndex + 1}.${currentData.question}`;
+
+            optionsContainer.innerHTML = "";
+
+            currentData.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = option;
+                btn.className = 'w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg hover:bg-indigo-50 hover:border-indigo-300 transition font-medium text-gray-700'
+
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            function checkAnswer(selectedIndex, btnElement){
+                const correctIndex = questions[currentQuestionIndex].answers;
+                const allButtons = optionsContainer.children;
+
+                for(let btn of allButtons){
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50','cursor-not-allowed');
+                }
+                
+                if(selectedIndex === correctIndex){
+                    btnElement.classList.remove('border-gray-200', 'hover:bg-indigo-50', 'opacity-50');
+                    btnElement.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                    score++;
+                    scoreBoard.textContent = `Score: ${score}`;
+                }else{
+                    btnElement.classList.remove('border-gray-200', 'hover:bg-indigo-50', 'opacity-50');
+                    btnElement.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                    allButtons[correctIndex].classList.remove(' border-gray-200', 'hover:bg-indigo-50', 'opacity-50')
+                    allButtons[correctIndex].classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                }
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if(currentQuestionIndex < questions.length){
+                        loadQuestion();
+                    }else{
+                        showResults();
+                    }
+                }, 1000);
+            }
+        }
+
+        function showResults(){
+            quizContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            finalScore.textContent = score;
+            totalQuestions.textContent = questions.length;
+        }
+
+        function restartQuiz(){
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreBoard.textContent = `Score: 0`;
+            resultContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

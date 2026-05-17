@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temp Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to indigo-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">🌡️ Temp Converter</h2>
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Celsius(&deg;C)</label>
+            <input type="number" id="celsius" placeholder="0" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+        </div>
+        <div class="flex justify-center mb-6">
+            <div class="bg-blue-100 p-3 rounded-full text-blue-600">
+                <svg xmlns="https://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Farenheit(&deg;F)</label>
+            <input type="number" id="farenheit" placeholder="32" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 transition-all">
+        </div>
+        <button id="resetBtn"  class="w-full py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium rounded-lg transition-colors">
+            Reset
+        </button>
+    </div>
+    
+    <script>
+        const celsiusInput = document.getElementById('celsius');
+        const farenheitInput = document.getElementById('farenheit');
+        const resetBtn = document.getElementById('resetBtn');
+
+        celsiusInput.addEventListener('input', () => {
+            const c = parseFloat(celsiusInput.value);
+            if(!isNaN(c)){
+                const f = (c * 9/5) + 32;
+                farenheitInput.value = f.toFixed(2);
+            }else{
+                farenheitInput.value = "";
+            }
+        });
+
+        farenheitInput.addEventListener('input', () => {
+            const f = parseFloat(farenheitInput.value);
+            if(!isNaN(f)){
+                const c = (f-32) * 5/9;
+                celsiusInput.value = c.toFixed(2);
+            }else {
+                celsiusInput.value = "";
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            celsiusInput.value = "";
+            farenheitInput.value = "";
+        })
+    </script>
+</body>
+</html>

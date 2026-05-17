@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Rating</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Rate this project⭐</h2>
+        <div class="flex justify-center gap-2 text-3xl cursor-pointer select-none" id="starContainer">
+            <button data-value="1" class="star text-gray-300 hover:text-yellow-400 transition-colors cursor-pointer">
+                <i class="fa-solid fa-star"></i>
+            </button>
+            <button data-value="2" class="star text-gray-300 hover:text-yellow-400 transition-colors cursor-pointer">
+                <i class="fa-solid fa-star"></i>
+            </button>
+            <button data-value="3" class="star text-gray-300 hover:text-yellow-400 transition-colors cursor-pointer">
+                <i class="fa-solid fa-star"></i>
+            </button>
+            <button data-value="4" class="star text-gray-300 hover:text-yellow-400 transition-colors cursor-pointer">
+                <i class="fa-solid fa-star"></i>
+            </button>
+            <button data-value="5" class="star text-gray-300 hover:text-yellow-400 transition-colors cursor-pointer">
+                <i class="fa-solid fa-star"></i>
+            </button>
+        </div>
+        <p id="ratingText" class="mt-4 text-sm text-gray-500 font-medium">Tap a star to rate</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('starContainer');
+            const stars = container.querySelectorAll('.star');
+            const text = document.getElementById('ratingText');
+            let currentRating = 0;
+
+        container.addEventListener('click', (e) => {
+            const clickedStar = e.target.closest('.star');
+            if(!clickedStar) return;
+
+            const value = parseInt(clickedStar.dataset.value);
+            updateStars(value)
+        });
+
+        container.addEventListener('mouseover', (e) => {
+            const hoveredStar = e.target.closest('.star');
+            if(!hoveredStar) return;
+
+            const value = parseInt(hoveredStar.dataset.value);
+            previewStars(value);
+        });
+
+        container.addEventListener('mouseleave', () => {
+            updateStars(currentRating);
+        });
+
+        function updateStars(value){
+            currentRating = value;
+
+            stars.forEach(star => {
+                const starValue = parseInt(star.dataset.value);
+
+                if(starValue <= value){
+                    star.classList.remove('text-gray-300');
+                    star.classList.add('text-yellow-400');
+                }else{
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                }
+            });
+
+            text.textContent = value > 0 ? `You rated: ${value}/5` : 'Tap a star to rate';
+        }
+
+        function previewStars(value){
+            stars.forEach(star => {
+                const starValue = parseInt(star.dataset.value);
+
+                star.classList.toggle('text-yellow-400', starValue <= value);
+                star.classList.toggle('text-gray-300', starValue > value);
+            });
+        }
+        });
+    </script>
+</body>
+</html>

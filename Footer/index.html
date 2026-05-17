@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend:{
+                    fontFamily: {
+                        roboto: ['"Roboto Condensed"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col font-roboto bg-[#fffdf7]">
+    <footer class="p-24 bg-[#212121] mt-auto">
+        <div class="grid grid-cols-4 gap-10">
+            <div class="">
+                <a href="#" class="text-[#f2bd12] font-bold text-4xl">FOODY.</a>
+                <p class="text-[#808080] my-4">We deliver delicious food quickly and fresh to your doorstep.</p>
+                <div class="flex gap-4 ">
+                    <a href="#" class="bg-[#fcf1cc] p-3 rounded-2xl hover:bg-[#f2bd12] hover:text-white duration-300 ease-in-out hover:-translate-y-2">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="bg-[#fcf1cc] p-3 rounded-2xl  hover:bg-[#f2bd12] hover:text-white duration-300 ease-in-out hover:-translate-y-2">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="bg-[#fcf1cc] p-3 rounded-2xl  hover:bg-[#f2bd12] hover:text-white duration-300 ease-in-out hover:-translate-y-2">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="bg-[#fcf1cc] p-3 rounded-2xl  hover:bg-[#f2bd12] hover:text-white duration-300 ease-in-out hover:-translate-y-2">
+                        <i class="fa-brands fa-google-plus-g"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-5 text-[#f2bd12]">Company</h3>
+                <ul class="text-[#fffdf7] cursor-pointer space-y-2">
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">About Us</li>
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">Careers</li>
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">Our Team</li>
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">Blog</li>
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">Contact Us</li>
+                </ul>
+            </div>
+             <div>
+                <h3 class="text-lg font-bold mb-5 text-[#f2bd12]">Support</h3>
+                <ul class="text-[#fffdf7] cursor-pointer space-y-2">
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">Help Center</li>
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">Terms of Service</li>
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">Privacy Policy</li>
+                    <li class="hover:text-[#f2bd12] duration-300 ease-in-out hover:translate-x-2">FAQ</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-5 text-[#f2bd12]">Stay Connected</h3>
+                <p class="text-[#808080] ">Subscribe to get special offers</p>
+                <div class="flex mt-[10px]">
+                    <input class="rounded-l-3xl w-full text-lg outline-none p-[10px]" type="email" placeholder="Enter your email">
+                    <button class="bg-[#f2bd12] text-white rounded-r-3xl py-[10px] px-[20px]">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

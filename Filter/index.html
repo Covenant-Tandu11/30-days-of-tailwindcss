@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Search</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-md p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">🔍 Live Search</h2>
+        <input type="text" id="searchInput" placeholder="Type to filter..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4 transition-all">
+        <ul id="resultsList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></ul>
+        <p id="emptyState" class="hidden text-center text-gray-500 mt-4 text-sm">No results found 😕</p>
+    </div>
+
+    <script>
+        const items = [
+            "HTML", "CSS", "Javascript", "Typescript", "React", 
+            "Vue", "Angular", "Svelte", "Tailwind CSS", "Bootsrap",
+            "Node.js", "Python", "Rust", "Go", "PHP", "Ruby"
+        ];
+
+        const searchInput = document.getElementById('searchInput');
+        const resultsList = document.getElementById('resultsList');
+        const emptyState = document.getElementById('emptyState');
+
+        function renderList(filter = ""){
+            resultsList.innerHTML =  "";
+
+            const filtered = items.filter(item => item.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        if(filtered.length === 0){
+            emptyState.classList.remove('hidden');
+        }else{
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                li.className = "px-4 py-2 bg-gray-50 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors border border-gray-200";
+                resultsList.appendChild(li);
+            });
+        }
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            renderList(e.target.value);
+        });
+
+        renderList();
+    </script>
+</body>
+</html>
